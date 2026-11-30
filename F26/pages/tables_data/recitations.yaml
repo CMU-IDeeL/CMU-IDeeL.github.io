@@ -604,12 +604,8 @@ recitations:
   - title: "Lab 14"
     date: "Friday,<br> Nov 27"
     topics: "GAN"
-    materials:
-      - text: "Notebook"
-        url: "https://colab.research.google.com/drive/1vtIP3vZuGWHPku7zz1lU3qZeKU6CfcDX?usp=drive_link"
-    videos:
-      - text: "YouTube"
-        url: "https://youtu.be/VJt_CfkPu-o"
+    materials: []
+    videos: []
     authors: ""
   - title: "Hackathon 14"
     date: "Saturday,<br> Nov 28"
