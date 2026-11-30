@@ -418,7 +418,9 @@ lectures:
   date: 'November 30'
   topics:
   - Hopfield Networks
-  slides_videos: []
+  slides_videos:
+  - text: "Slides"
+    url: "./documents/slides/lec26.Hopfield.pdf"
   additional_materials: []
   quiz:
     text: 'Quiz 14: Dec 4 – Dec 6'
