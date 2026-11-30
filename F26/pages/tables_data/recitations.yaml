@@ -588,7 +588,9 @@ recitations:
   - title: "Pre-recorded Lab 13"
     date: "Friday,<br> Nov 20"
     topics: "NF & Stable Diffusion"
-    materials: []
+    materials:
+      - text: "Slides"
+        url: "./documents/labs/lab13.normalizing_flows.pdf"
     videos:
       - text: "YouTube"
         url: "https://youtu.be/XhwW09E6cko"
@@ -604,7 +606,9 @@ recitations:
   - title: "Lab 14"
     date: "Friday,<br> Nov 27"
     topics: "GAN"
-    materials: []
+    materials:
+      - text: "Slides"
+        url: "./documents/labs/lab14.GAN.pdf"
     videos: []
     authors: ""
   - title: "Hackathon 14"
