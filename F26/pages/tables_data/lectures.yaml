@@ -413,27 +413,20 @@ lectures:
   additional_materials: []
   quiz:
     text: 'Quiz 13: Nov 27 – Nov 29'
-    rowspan: 2
+    rowspan: 1
 - number: 26
-  date: 'November 25'
-  topics:
-  - Hopfield Networks
-  slides_videos: []
-  additional_materials: []
-  quiz: null
-- number: 27
   date: 'November 30'
   topics:
-  - Boltzmann Machines
+  - Hopfield Networks
   slides_videos: []
   additional_materials: []
   quiz:
     text: 'Quiz 14: Dec 4 – Dec 6'
     rowspan: 2
-- number: 28
+- number: 27
   date: 'December 2'
   topics:
-  - Homework 1-4 Debrief and Deployment
+  - Boltzmann Machines
   slides_videos: []
   additional_materials: []
   quiz: null
