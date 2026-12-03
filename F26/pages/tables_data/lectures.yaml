@@ -434,6 +434,8 @@ lectures:
   topics:
   - Boltzmann Machines
   slides_videos:
+  - text: "Slides"
+    url: "./documents/slides/lec27.BM.pdf"
   - text: "YouTube"
     url: "https://youtu.be/1pkvs_zMY4A"
   - text: "MediaServices"
