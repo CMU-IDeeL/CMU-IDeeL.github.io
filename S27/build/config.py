@@ -75,3 +75,20 @@ PAGE_SPECS: tuple[PageSpec, ...] = (
         active_nav="",
     ),
 )
+
+NAV_ITEMS: tuple[dict[str, str], ...] = (
+    {"label": "About", "target": "#title"},
+    {"label": "Events", "target": "#events"},
+    {"label": "OH", "target": "#oh"},
+    {"label": "Syllabus", "target": "#syllabus"},
+    {"label": "Lectures", "target": "#lectures"},
+    {"label": "Recitations & Bootcamps", "target": "#recitations"},
+    {"label": "Assignments", "target": "#homework"},
+    {"label": "Projects Page", "href": "../shared/project.html"},
+)
+
+SEMESTER_LINKS: tuple[dict[str, str | bool], ...] = (
+    {"label": "S27", "current": True},
+    {"label": "F26", "href": "../F26/index.html", "current": False},
+    {"label": "S26", "href": "../S26/index.html", "current": False},
+)

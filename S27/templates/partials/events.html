@@ -1,4 +1,29 @@
 {% from "partials/icons.html" import icon_external_link %}
+{% macro calendar_embed(block_id, label, description, calendar_id, iframe_title) %}
+<div id="{{ block_id }}" class="calendar-block">
+    <div class="calendar-meta">
+        <p>
+            <b class="event-label">{{ label }}:</b>
+            {{ description }}
+        </p>
+        <div class="calendar-actions">
+            <a href="https://calendar.google.com/calendar/u/0/r?cid={{ calendar_id }}"
+               target="_blank" rel="noopener noreferrer">
+                Add to Google Calendar {{ icon_external_link() }}
+            </a>
+        </div>
+    </div>
+    <div class="calendar-frame-wrap">
+        <iframe
+            class="calendar-frame"
+            title="{{ iframe_title }}"
+            loading="lazy"
+            src="https://calendar.google.com/calendar/embed?src={{ calendar_id }}&amp;ctz=America%2FNew_York">
+        </iframe>
+    </div>
+</div>
+{% endmacro %}
+
 <section class="container" aria-labelledby="events-heading">
     <h2 id="events-heading">Events</h2>
 
@@ -27,53 +52,19 @@
         <li>Time: <b>Saturdays 2:00 p.m – 5:00 p.m</b> Eastern Standard Time (EST)</li>
     </ul>
 
-    <div id="events" class="calendar-block">
-        <div class="calendar-meta">
-            <p>
-                <b class="event-label">Event Calendar:</b>
-                This Google Calendar contains all course events and deadlines.
-                Feel free to add the entire calendar or any individual event to your personal Google Calendar.
-                Ad-hoc changes to the schedule will be reflected in this calendar first.
-            </p>
-            <div class="calendar-actions">
-                <a href="https://calendar.google.com/calendar/u/0/r?cid=c_b802e86af4e2a5050e095b1f4b567d2380acda621b8e468c8d2b3527f4811f35%40group.calendar.google.com"
-                   target="_blank" rel="noopener noreferrer">
-                    Add to Google Calendar {{ icon_external_link() }}
-                </a>
-            </div>
-        </div>
-        <div class="calendar-frame-wrap">
-            <iframe
-                class="calendar-frame"
-                title="11-785 Spring 2027 Event Calendar"
-                loading="lazy"
-                src="https://calendar.google.com/calendar/embed?src=c_b802e86af4e2a5050e095b1f4b567d2380acda621b8e468c8d2b3527f4811f35%40group.calendar.google.com&amp;ctz=America%2FNew_York">
-            </iframe>
-        </div>
-    </div>
+    {{ calendar_embed(
+        "events",
+        "Event Calendar",
+        "This Google Calendar contains all course events and deadlines. Feel free to add the entire calendar or any individual event to your personal Google Calendar. Ad-hoc changes to the schedule will be reflected in this calendar first.",
+        "c_b802e86af4e2a5050e095b1f4b567d2380acda621b8e468c8d2b3527f4811f35%40group.calendar.google.com",
+        "11-785 Spring 2027 Event Calendar"
+    ) }}
 
-    <div id="oh" class="calendar-block">
-        <div class="calendar-meta">
-            <p>
-                <b class="event-label">OH Calendar:</b>
-                This Google Calendar is dedicated only for Office Hours. Instruction on how to access an OH can be found
-                in the description of the respective OH.
-                Any ad-hoc changes to OHs will reflect in this calendar first.
-            </p>
-            <div class="calendar-actions">
-                <a href="https://calendar.google.com/calendar/u/0/r?cid=c_0f69c21b0beb30e468022d49c18b81a6e4ded6512548585f1ceeb9755de0f9bd%40group.calendar.google.com"
-                   target="_blank" rel="noopener noreferrer">
-                    Add to Google Calendar {{ icon_external_link() }}
-                </a>
-            </div>
-        </div>
-        <div class="calendar-frame-wrap">
-            <iframe
-                class="calendar-frame"
-                title="11-785 Spring 2027 Office Hours Calendar"
-                loading="lazy"
-                src="https://calendar.google.com/calendar/embed?src=c_0f69c21b0beb30e468022d49c18b81a6e4ded6512548585f1ceeb9755de0f9bd%40group.calendar.google.com&amp;ctz=America%2FNew_York">
-            </iframe>
-        </div>
-    </div>
+    {{ calendar_embed(
+        "oh",
+        "OH Calendar",
+        "This Google Calendar is dedicated only for Office Hours. Instruction on how to access an OH can be found in the description of the respective OH. Any ad-hoc changes to OHs will reflect in this calendar first.",
+        "c_0f69c21b0beb30e468022d49c18b81a6e4ded6512548585f1ceeb9755de0f9bd%40group.calendar.google.com",
+        "11-785 Spring 2027 Office Hours Calendar"
+    ) }}
 </section>

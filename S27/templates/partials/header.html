@@ -1,19 +1,22 @@
 {% set nav_prefix = "" if root_prefix == "." else root_prefix + "/index.html" %}
 <header class="header" aria-label="Primary navigation">
     <nav class="menu-wrapper" aria-label="Course sections">
-        <a class="header-item{% if active_nav == '#title' %} active{% endif %}" href="{{ nav_prefix }}#title" data-nav-target="#title">About</a>
-        <a class="header-item" href="{{ nav_prefix }}#events" data-nav-target="#events">Events</a>
-        <a class="header-item" href="{{ nav_prefix }}#oh" data-nav-target="#oh">OH</a>
-        <a class="header-item" href="{{ nav_prefix }}#syllabus" data-nav-target="#syllabus">Syllabus</a>
-        <a class="header-item" href="{{ nav_prefix }}#lectures" data-nav-target="#lectures">Lectures</a>
-        <a class="header-item" href="{{ nav_prefix }}#recitations" data-nav-target="#recitations">Recitations &amp; Bootcamps</a>
-        <a class="header-item" href="{{ nav_prefix }}#homework" data-nav-target="#homework">Assignments</a>
-        <a class="header-item" href="{{ root_prefix }}/../shared/project.html">Projects Page</a>
+        {% for item in nav_items %}
+        {% if item.target is defined %}
+        <a class="header-item{% if active_nav == item.target %} active{% endif %}" href="{{ nav_prefix }}{{ item.target }}" data-nav-target="{{ item.target }}">{{ item.label }}</a>
+        {% else %}
+        <a class="header-item" href="{{ root_prefix }}/{{ item.href }}">{{ item.label }}</a>
+        {% endif %}
+        {% endfor %}
     </nav>
 
     <div class="version-menu" aria-label="Semester archive">
-        <span class="current-icon" aria-current="page">S27</span>
-        <a class="version-icon" href="{{ root_prefix }}/../F26/index.html">F26</a>
-        <a class="version-icon" href="{{ root_prefix }}/../S26/index.html">S26</a>
+        {% for sem in semester_links %}
+        {% if sem.current %}
+        <span class="current-icon" aria-current="page">{{ sem.label }}</span>
+        {% else %}
+        <a class="version-icon" href="{{ root_prefix }}/{{ sem.href }}">{{ sem.label }}</a>
+        {% endif %}
+        {% endfor %}
     </div>
 </header>

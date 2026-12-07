@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .config import PAGE_SPECS, S27_ROOT, TABLE_SPECS, TEMPLATES_DIR, PageSpec, TableSpec
+from .config import NAV_ITEMS, PAGE_SPECS, S27_ROOT, SEMESTER_LINKS, TABLE_SPECS, TEMPLATES_DIR, PageSpec, TableSpec
 from .validators import validate_target_blank_rel
 
 
@@ -58,6 +58,8 @@ def render_page(
     rendered = env.get_template(spec.template_name).render(
         root_prefix=spec.root_prefix,
         active_nav=spec.active_nav,
+        nav_items=NAV_ITEMS,
+        semester_links=SEMESTER_LINKS,
         lectures_data=datasets.get("lectures", {}),
         recitations_data=datasets.get("recitations", {}),
         assignments_data=datasets.get("assignments", {}),
