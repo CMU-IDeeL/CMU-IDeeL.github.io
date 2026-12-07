@@ -1,3 +1,218 @@
-# schedule_data.yaml (S27) - fill in as recitations/labs/bootcamps are scheduled
-recitations_0: []
+# schedule_data.yaml (S27)
+recitations_0:
+  - date: ""
+    groups:
+      - name: "Lec 0 + HW 0"
+        topics:
+          - id: "Lec-0"
+            title: "Course Logistics"
+            materials: []
+            videos: []
+            authors: "Ayush, Uwimana"
+          - id: "HW0"
+            title: "Python Test"
+            materials: []
+            videos: []
+            authors: ""
+      - name: "Group 1: Python Programming + PyTorch"
+        topics:
+          - id: "0.01"
+            title: "Python"
+            materials: []
+            videos: []
+            authors: "Mihir"
+          - id: "0.02"
+            title: "OOP Fundamentals"
+            materials: []
+            videos: []
+            authors: "Bhuvana"
+          - id: "0.03"
+            title: "Numpy Fundamentals"
+            materials: []
+            videos: []
+            authors: "Bhuvana"
+          - id: "0.04"
+            title: "PyTorch"
+            materials: []
+            videos: []
+            authors: "Lucky"
+          - id: "0.05"
+            title: "Notebooks and Conda Environments"
+            materials: []
+            videos: []
+            authors: "Priyanshi"
+          - id: "0.06"
+            title: "Tensordot & Einsum"
+            materials: []
+            videos: []
+            authors: "Tracey Li"
+          - id: "0.07"
+            title: "Differentiation / Calculus"
+            materials: []
+            videos: []
+            authors: "Bruno"
+      - name: "Group 2: Computational Resources"
+        topics:
+          - id: "0.08"
+            title: "GitHub"
+            materials: []
+            videos: []
+            authors: "Alia"
+          - id: "0.09"
+            title: "Google Colab"
+            materials: []
+            videos: []
+            authors: "Yvette"
+          - id: "0.10"
+            title: "Google Cloud Platform"
+            materials: []
+            videos: []
+            authors: "Rohith"
+          - id: "0.11"
+            title: "Kaggle"
+            materials: []
+            videos: []
+            authors: "Mihir"
+          - id: "0.12"
+            title: "PSC Part I (How to connect)"
+            materials: []
+            videos: []
+            authors: "John Uzodinma"
+          - id: "0.13"
+            title: "PSC Part II (Get Compute for Projects)"
+            materials: []
+            videos: []
+            authors: "John Uzodinma"
+          - id: "0.14"
+            title: "Intro to Linux"
+            materials: []
+            videos: []
+            authors: "Abdulmajeed"
+      - name: "Group 3: Data Handling and Processing"
+        topics:
+          - id: "0.15"
+            title: "Datasets"
+            materials: []
+            videos: []
+            authors: "Harry"
+          - id: "0.16"
+            title: "Dataloaders"
+            materials: []
+            videos: []
+            authors: "Gabriel"
+          - id: "0.17"
+            title: "Data Preprocessing"
+            materials: []
+            videos: []
+            authors: "Seetharam"
+      - name: "Group 4: Debugging and Problem-Solving"
+        topics:
+          - id: "0.18"
+            title: "Wandb"
+            materials: []
+            videos: []
+            authors: "Gabriel"
+          - id: "0.19"
+            title: "Debugging your Model"
+            materials: []
+            videos: []
+            authors: "Boniface"
+          - id: "0.20"
+            title: "What to Do When Struggling"
+            materials: []
+            videos: []
+            authors: "Boniface"
+      - name: "Group 5: Algorithmic Techniques"
+        topics:
+          - id: "0.21"
+            title: "Linear algebra"
+            materials: []
+            videos: []
+            authors: "Kangping"
+          - id: "0.22"
+            title: "Autograd"
+            materials: []
+            videos: []
+            authors: "Hrishikesh"
+          - id: "0.23"
+            title: "Losses part1"
+            materials: []
+            videos: []
+            authors: "Danish"
+          - id: "0.23b"
+            title: "Losses part2"
+            materials: []
+            videos: []
+            authors: "Tracey Li"
+          - id: "0.24"
+            title: "Block Processing"
+            materials: []
+            videos: []
+            authors: "Yitong"
+      - name: "Group 6: Model Logistics"
+        topics:
+          - id: "0.25"
+            title: "Pipeline"
+            materials: []
+            videos: []
+            authors: "Kohav"
+          - id: "0.26"
+            title: "Distributed Training"
+            materials: []
+            videos: []
+            authors: "Lowami"
+          - id: "0.27"
+            title: "Saving & Loading Model"
+            materials: []
+            videos: []
+            authors: "Danish"
+      - name: "Group 7: HWs and Project Workflow Management"
+        topics:
+          - id: "0.28"
+            title: "Workflow of HWpart-1s"
+            materials: []
+            videos: []
+            authors: "Aisha"
+          - id: "0.28b"
+            title: "Workflow of HWpart-2s"
+            materials: []
+            videos: []
+            authors: "Deep"
+          - id: "0.29"
+            title: "Flow of the Project"
+            materials: []
+            videos: []
+            authors: "Garima"
+          - id: "0.30"
+            title: "How to Read/Write a Report"
+            materials: []
+            videos: []
+            authors: "Yvette"
+      - name: "Group 8: Week of JAX"
+        topics:
+          - id: "0.31"
+            title: "Intro to JAX and Jax Numpy"
+            materials: []
+            videos: []
+            authors: "Devansh"
+          - id: "0.32"
+            title: "Flax NNX"
+            materials: []
+            videos: []
+            authors: "Devansh"
+          - id: "0.33"
+            title: "Optax & Orbax"
+            materials: []
+            videos: []
+            authors: "Ayush"
+          - id: "0.34"
+            title: "Google Grain & Dataloading"
+            materials: []
+            videos: []
+            authors: "Garima"
+          - id: "0.35"
+            title: "Complete JAX AI Stack Training Pipeline"
+            materials: []
+            videos: []
+            authors: "Ayush"
 recitations: []
