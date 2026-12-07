@@ -1,0 +1,130 @@
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th class="cell-center">Recitation</th>
+                <th class="cell-center" style="width: 110px;">Date</th>
+                <th class="cell-center" style="width: 110px;">Group</th>
+                <th class="cell-center">Topics</th>
+                <th class="cell-center">Materials</th>
+                <th class="cell-center">YouTube Videos</th>
+                <th class="cell-center">Instructor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for recitation_day in data.recitations_0 %}
+            {% for group in recitation_day.groups %}
+            {% set group_first = loop.first %}
+            {% for topic in group.topics %}
+            <tr>
+                <td class="cell-middle">{{ topic.id }}</td>
+                <td class="cell-middle">
+                    {% if topic.date %}{{ topic.date | safe }}{% elif group_first and loop.first %}{{ recitation_day.date | safe }}{% endif %}
+                </td>
+                {% if loop.first %}
+                <td rowspan="{{ group.topics | length }}" class="cell-middle">
+                    {{ group.name }}
+                </td>
+                {% endif %}
+                <td class="cell-middle">{{ topic.title }}</td>
+                <td class="cell-middle">
+                    {% for item in topic.materials %}
+                    <a href="{{ item.url | clean_url }}" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>{% if not loop.last %}<br>{% endif %}
+                    {% endfor %}
+                </td>
+                <td class="cell-middle">
+                    {% if topic.videos %}
+                    {% for video in topic.videos %}
+                    <a href="{{ video.url | clean_url }}" target="_blank" rel="noopener noreferrer">{{ video.text }}</a>{% if not loop.last %},<br>{% endif %}
+                    {% endfor %}
+                    {% else %}
+                    <span class="coming-soon">Coming Soon</span>
+                    {% endif %}
+                </td>
+                <td class="cell-middle">{{ topic.authors | safe }}</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+            {% endfor %}
+
+            {% set ns = namespace(date_span=0, materials_span=0, videos_span=0, authors_span=0) %}
+            {% for entry in data.recitations %}
+            <tr>
+                <td class="cell-middle">{{ entry.title }}</td>
+
+                {% if ns.date_span == 0 %}
+                {% set current_date_rowspan = entry.date_rowspan | default(1) %}
+                {% if entry.date %}
+                <td rowspan="{{ current_date_rowspan }}" class="cell-middle">
+                    {{ entry.date | safe }}
+                </td>
+                {% endif %}
+                {% set ns.date_span = current_date_rowspan - 1 %}
+                {% else %}
+                {% set ns.date_span = ns.date_span - 1 %}
+                {% endif %}
+
+                <td class="cell-middle"></td>
+
+                <td class="cell-middle">
+                    {% if entry.topics is iterable and entry.topics is not string %}
+                    <ul>
+                        {% for topic_item in entry.topics %}
+                        <li>{{ topic_item }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% elif entry.topics is not none %}
+                    {{ entry.topics }}
+                    {% endif %}
+                </td>
+
+                {% if entry.materials|length > 0 or entry.materials_rowspan|default(0) > 0 %}
+                {% if ns.materials_span == 0 %}
+                {% set current_materials_rowspan = entry.materials_rowspan | default(1) %}
+                <td rowspan="{{ current_materials_rowspan }}" class="cell-middle">
+                    {% if entry.materials is iterable and entry.materials is not string %}
+                    {% for item in entry.materials %}
+                    <a href="{{ item.url | clean_url }}" target="_blank" rel="noopener noreferrer">{{ item.text }}</a>{% if not loop.last %}<br>{% endif %}
+                    {% endfor %}
+                    {% endif %}
+                </td>
+                {% set ns.materials_span = current_materials_rowspan - 1 %}
+                {% else %}
+                {% set ns.materials_span = ns.materials_span - 1 %}
+                {% endif %}
+                {% else %}
+                <td class="cell-middle"></td>
+                {% endif %}
+
+                {% if entry.videos|length > 0 or entry.videos_rowspan|default(0) > 0 %}
+                {% if ns.videos_span == 0 %}
+                {% set current_videos_rowspan = entry.videos_rowspan | default(1) %}
+                <td rowspan="{{ current_videos_rowspan }}" class="cell-middle">
+                    {% if entry.videos is iterable and entry.videos is not string %}
+                    {% for video in entry.videos %}
+                    <a href="{{ video.url | clean_url }}" target="_blank" rel="noopener noreferrer">{{ video.text }}</a>{% if not loop.last %}<br>{% endif %}
+                    {% endfor %}
+                    {% endif %}
+                </td>
+                {% set ns.videos_span = current_videos_rowspan - 1 %}
+                {% else %}
+                {% set ns.videos_span = ns.videos_span - 1 %}
+                {% endif %}
+                {% else %}
+                <td class="cell-middle"></td>
+                {% endif %}
+
+                {% if ns.authors_span == 0 %}
+                {% set current_authors_rowspan = entry.authors_rowspan | default(1) %}
+                <td rowspan="{{ current_authors_rowspan }}" class="cell-middle">
+                    {{ entry.authors | safe }}
+                </td>
+                {% set ns.authors_span = current_authors_rowspan - 1 %}
+                {% else %}
+                {% set ns.authors_span = ns.authors_span - 1 %}
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

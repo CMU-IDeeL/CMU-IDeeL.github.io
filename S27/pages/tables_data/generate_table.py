@@ -1,41 +1,20 @@
-# generate_table.py
-import os
-import re
-import yaml
-from jinja2 import Environment, FileSystemLoader
+"""Backwards-compatible entrypoint for CI and staff workflows.
 
-# Get the directory where this script is located
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAGES_DIR = os.path.dirname(SCRIPT_DIR)  # Parent directory (pages/)
+Delegates to `S27/build/cli.py` so invoking either
+`python pages/tables_data/generate_table.py` (inside S27/) or
+`python S27/pages/tables_data/generate_table.py` (from repo root)
+rebuilds both standalone table fragments and the full static S27 pages.
+"""
 
-def generate_html_table(filename, template_filename, output_filename):
-    # Load data from YAML file
-    yaml_path = os.path.join(SCRIPT_DIR, filename)
-    with open(yaml_path, 'r') as f:
-        data = yaml.safe_load(f)
+from pathlib import Path
+import sys
 
-    # Set up Jinja2 environment - use pages/ as base so we can access tables_templates/
-    env = Environment(loader=FileSystemLoader(PAGES_DIR))
-    template = env.get_template(template_filename)
+S27_ROOT = Path(__file__).resolve().parents[2]
+if str(S27_ROOT) not in sys.path:
+    sys.path.insert(0, str(S27_ROOT))
 
-    # Render the template with data
-    html_output = template.render(data=data)
-    for link in re.findall(r'<a\b[^>]*>', html_output, flags=re.IGNORECASE):
-        if re.search(r'\btarget\s*=\s*["\']_blank["\']', link, flags=re.IGNORECASE) and not re.search(r'\brel\s*=\s*["\'][^"\']*\bnoopener\b[^"\']*\bnoreferrer\b[^"\']*["\']', link, flags=re.IGNORECASE):
-            raise ValueError(f'{output_filename} contains a target="_blank" link without rel="noopener noreferrer"')
+from build.cli import main  # noqa: E402
 
-    # Save the output to an HTML file
-    output_path = os.path.join(PAGES_DIR, output_filename)
-    with open(output_path, 'w') as f:
-        f.write(html_output)
 
-    print(f"HTML table generated successfully as {output_filename}!")
-
-html_tables = [
-    ["recitations.yaml", "tables_templates/recitations_template.html", "tables/recitations.html"],
-    ["lectures.yaml", "tables_templates/lectures_table_template.html", "tables/lectures_table.html"],
-    ["assignments.yaml", "tables_templates/assignments_template.html", "tables/assignments_table.html"]
-] # relative path to the tables_data folder. DO NOT use "../" for other relative filepaths here, apparently Jinja2 doesnt like ../
-
-for filename, template_filename, output_filename in html_tables:
-    generate_html_table(filename, template_filename, output_filename)
+if __name__ == "__main__":
+    raise SystemExit(main())
