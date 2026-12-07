@@ -10,6 +10,21 @@ function hideMenu() {
     $('.menu-backdrop').removeClass('vis');
 }
 
+$(document).on('keydown', function (e) {
+    if (e.key === 'Escape') {
+        hideMenu();
+    }
+});
+
+$(document).ready(function () {
+    $('.header-item, .m-header-item, #menu-button').attr({ tabindex: '0', role: 'button' }).on('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
+    });
+});
+
 const estimatedHeaderHeight = 60;
 
 // List of section IDs that correspond to nav items (in order)

@@ -44,10 +44,12 @@
                         {% endfor %}
                     </td>
                     <td>
+                        {% if lecture.slides_videos %}
                         {% for item in lecture.additional_materials %}
                         <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.text | replace('\n', '<br>') | safe }}</a>{% if
                         not loop.last %}<br>{% endif %}
                         {% endfor %}
+                        {% endif %}
                     </td>
                     {% if lecture.quiz %} {# Only render this cell if quiz data exists for this lecture #}
                     <td rowspan="{{ lecture.quiz.rowspan | default(1) }}"
