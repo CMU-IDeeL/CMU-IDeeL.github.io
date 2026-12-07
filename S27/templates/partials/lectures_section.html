@@ -1,0 +1,23 @@
+<section id="lectures" class="container" aria-labelledby="lectures-heading">
+    <h2 id="lectures-heading">Schedule of Lectures</h2>
+    <p>
+        Weekly quizzes cover that week’s lecture topics. They normally open Friday at 11:59 PM ET
+        and close Sunday at 11:59 PM ET. Dates may occasionally shift; check Canvas for updates.
+        There are 14 quizzes, and the best 12 count toward your grade.
+    </p>
+    <p>You can watch the recorded lectures on <b><a href="#">MediaServices</a></b>.</p>
+
+    {% with data = lectures_data %}
+        {% include "tables/lectures_table.html" %}
+    {% endwith %}
+
+    <h2 id="recitations">Recitations/Labs &amp; Bootcamps</h2>
+    {% with data = recitations_data %}
+        {% include "tables/recitations_table.html" %}
+    {% endwith %}
+
+    <h2 id="homework">Assignments</h2>
+    {% with data = assignments_data %}
+        {% include "tables/assignments_table.html" %}
+    {% endwith %}
+</section>

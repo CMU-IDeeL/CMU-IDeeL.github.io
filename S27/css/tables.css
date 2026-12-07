@@ -1,0 +1,115 @@
+@layer tables {
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-block: 0.75rem 1.5rem;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: var(--color-surface);
+        font-size: 0.9375rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px 10px;
+        line-height: 1.45;
+        vertical-align: top;
+        text-align: left;
+    }
+
+    .table thead th {
+        vertical-align: bottom;
+        font-weight: 600;
+        background-color: var(--color-surface-subtle);
+    }
+
+    .table-bordered {
+        border: 1px solid var(--color-border);
+    }
+
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid var(--color-border);
+    }
+
+    .table-bordered thead th {
+        border-bottom: 2px solid var(--color-border);
+    }
+
+    .table-striped > tbody > tr:nth-of-type(odd) {
+        background-color: var(--color-surface-subtle);
+    }
+
+    .cell-center {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    .cell-middle {
+        vertical-align: middle !important;
+    }
+
+    .coming-soon {
+        color: var(--color-text-subtle);
+        font-style: italic;
+    }
+
+    #deadlines td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    #deadlines .due {
+        background-color: #e0e0e0;
+        border-bottom: 1px solid #999999;
+    }
+
+    .rules-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .rules-table td {
+        vertical-align: top;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .rules-table-header {
+        border-bottom: 1px solid var(--color-text);
+    }
+
+    .rules-table-bottom {
+        border-top: 1px solid var(--color-text);
+        color: transparent;
+    }
+
+    .policy-header {
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    .policy-spacer {
+        width: 1.25rem;
+    }
+
+    .m-policy-header {
+        display: none;
+    }
+
+    @media (max-width: 600px) {
+        .m-policy-header {
+            display: table-row;
+            font-weight: 600;
+        }
+
+        .policy-header,
+        .policy-spacer {
+            display: none;
+        }
+    }
+}
