@@ -1,0 +1,99 @@
+@layer layout {
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: var(--header-height);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-brand);
+    font-size: 1.02rem;
+    color: var(--color-on-brand);
+    box-shadow: var(--shadow-header);
+    z-index: var(--z-header);
+  }
+
+  .menu-wrapper {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+  }
+
+  .header-item {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-on-brand);
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .header-item:hover,
+  .header-item:visited {
+    color: var(--color-on-brand);
+    text-decoration: none;
+  }
+
+  .header-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .header-item.active {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .version-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    flex-shrink: 0;
+  }
+
+  .version-icon,
+  .current-icon {
+    display: inline-block;
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .version-icon {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .version-icon:visited {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .version-icon:hover,
+  .version-icon:active {
+    color: var(--color-on-brand);
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .current-icon {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--color-on-brand);
+    font-weight: 600;
+  }
+}

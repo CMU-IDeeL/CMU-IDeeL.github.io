@@ -1,0 +1,86 @@
+---
+import ExternalLinkIcon from "./ExternalLinkIcon.astro";
+
+const calendars = [
+  {
+    id: "events",
+    label: "Event Calendar",
+    description:
+      "This Google Calendar contains all course events and deadlines. Feel free to add the entire calendar or any individual event to your personal Google Calendar. Ad-hoc changes to the schedule will be reflected in this calendar first.",
+    calendarId:
+      "c_b802e86af4e2a5050e095b1f4b567d2380acda621b8e468c8d2b3527f4811f35%40group.calendar.google.com",
+    iframeTitle: "11-785 Spring 2027 Event Calendar",
+  },
+  {
+    id: "oh",
+    label: "OH Calendar",
+    description:
+      "This Google Calendar is dedicated only for Office Hours. Instruction on how to access an OH can be found in the description of the respective OH. Any ad-hoc changes to OHs will reflect in this calendar first.",
+    calendarId:
+      "c_0f69c21b0beb30e468022d49c18b81a6e4ded6512548585f1ceeb9755de0f9bd%40group.calendar.google.com",
+    iframeTitle: "11-785 Spring 2027 Office Hours Calendar",
+  },
+];
+---
+
+<section class="container" aria-labelledby="events-heading">
+  <h2 id="events-heading">Events</h2>
+
+  <p>
+    <span class="event-label">Lectures:</span>
+    <b>Monday and Wednesday, 8:00 a.m – 9:20 a.m</b> Eastern Standard Time
+    (EST). More information in the <b>Event Calendar</b> below.
+  </p>
+
+  <p>
+    <span class="event-label">Recitations/Labs:</span>
+    <b>Friday, 8:00 a.m – 9:20 a.m</b> Eastern Standard Time (EST). More
+    information in the <b>Event Calendar</b> below.
+  </p>
+
+  <p>
+    <span class="event-label">Office Hours:</span>
+    Please refer to the <b>OH Calendar</b> below for up-to-date information.
+  </p>
+
+  <p>
+    <span class="event-label">Homework Hackathons:</span> During 'Homework
+    Hackathons', students will be assisted with homework by the course staff. It
+    is recommended to come as study groups.
+  </p>
+  <ul>
+    <li>Location: <b>Rashid Auditorium, GHC 4401</b></li>
+    <li>
+      Time: <b>Saturdays 2:00 p.m – 5:00 p.m</b> Eastern Standard Time (EST)
+    </li>
+  </ul>
+
+  {
+    calendars.map((cal) => (
+      <div id={cal.id} class="calendar-block">
+        <div class="calendar-meta">
+          <p>
+            <b class="event-label">{cal.label}:</b> {cal.description}
+          </p>
+          <div class="calendar-actions">
+            <a
+              href={`https://calendar.google.com/calendar/u/0/r?cid=${cal.calendarId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Add to Google Calendar <ExternalLinkIcon />
+            </a>
+          </div>
+        </div>
+        <div class="calendar-frame-wrap">
+          <iframe
+            class="calendar-frame"
+            title={cal.iframeTitle}
+            loading="lazy"
+            data-src={`https://calendar.google.com/calendar/embed?src=${cal.calendarId}&ctz=America%2FNew_York`}
+          />
+        </div>
+      </div>
+    ))
+  }
+</section>

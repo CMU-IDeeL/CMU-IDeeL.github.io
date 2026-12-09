@@ -1,0 +1,66 @@
+---
+import { getStaff } from "../lib/data";
+
+const staff = getStaff();
+---
+
+<section class="container" aria-labelledby="supporters-heading">
+  <h3 id="supporters-heading">Your Supporters</h3>
+  <div class="staff-layout">
+    <div class="staff-primary">
+      <p class="staff-role-heading">Instructors:</p>
+      <ul>
+        {
+          staff.instructors.map((person) => (
+            <li>
+              <b>{person.name}</b>
+              {person.email && ` : ${person.email}`}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="staff-role-heading">Shadow Instructor:</p>
+      <ul>
+        {
+          staff.shadow_instructors.map((person) => (
+            <li>
+              <b>{person.name}</b>
+              {person.email && ` : ${person.email}`}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="staff-role-heading">Head TA:</p>
+      <ul>
+        {
+          staff.head_tas.map((person) => (
+            <li>
+              <b>{person.name}</b>
+              {person.email && ` : ${person.email}`}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="staff-role-heading">Core Instruction TAs:</p>
+      <ul class="staff-columns">
+        {
+          staff.core_tas.map((person) => (
+            <li>
+              <b>{person.name}</b>
+              {person.email && ` : ${person.email}`}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <h3>Acknowledgments</h3>
+  <p>
+    <a href="/shared/TAs.html">Past TA Acknowledgments</a> - check out our TA hall
+    of fame!
+  </p>
+</section>

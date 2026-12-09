@@ -1,0 +1,38 @@
+---
+import { withBase } from "../lib/url";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "11-785 Deep Learning",
+  description = "CMU 11-785 Introduction to Deep Learning (Spring 2027) course website.",
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeNav=""
+  isHome={false}
+>
+  <div class="container titlebar">
+    <div class="title-col">
+      <div id="title" class="subpage-title">
+        <b>11-785</b> Introduction to Deep Learning
+      </div>
+      <div class="subtitle"><i>Spring 2027</i></div>
+      <slot name="heading" />
+      <p class="subpage-nav-back">
+        <a href={withBase("")}>&larr; Back to Spring 2027 Home</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <slot />
+  </div>
+</BaseLayout>

@@ -12,3 +12,13 @@ tools/f26_discord_bot/*.log
 .claude/
 node_modules/
 skills-lock.json
+.astro/
+dist/
+_site/
+S27/.astro/
+S27/dist/
+shared/.astro/
+shared/dist/
+.env
+.env.*
+!.env.example
