@@ -1,0 +1,24 @@
+{
+  "name": "cmu-idl-shared",
+  "version": "2027.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro 7 shared pages (Projects, Gallery, TA Hall of Fame) for CMU 11-785",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  }
+}
