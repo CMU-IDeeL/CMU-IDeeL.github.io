@@ -1,0 +1,30 @@
+---
+import AssignmentsTable from "./AssignmentsTable.astro";
+import LecturesTable from "./LecturesTable.astro";
+import RecitationsTable from "./RecitationsTable.astro";
+---
+
+<section id="lectures" class="container" aria-labelledby="lectures-heading">
+  <h2 id="lectures-heading">Schedule of Lectures</h2>
+  <p>
+    Weekly quizzes cover that week’s lecture topics. They normally open Friday
+    at 11:59 PM ET and close Sunday at 11:59 PM ET. Dates may occasionally shift;
+    check Canvas for updates. There are 14 quizzes, and the best 12 count
+    toward your grade.
+  </p>
+  <p>
+    You can watch the recorded lectures on{" "}
+    <b>
+      <a href="#">MediaServices</a>
+    </b>
+    .
+  </p>
+
+  <LecturesTable />
+
+  <h2 id="recitations">Recitations/Labs &amp; Bootcamps</h2>
+  <RecitationsTable />
+
+  <h2 id="homework">Assignments</h2>
+  <AssignmentsTable />
+</section>

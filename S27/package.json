@@ -1,0 +1,30 @@
+{
+  "name": "cmu-idl-s27a",
+  "version": "2027.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro + Tailwind CSS v4 course website for CMU 11-785 Introduction to Deep Learning (Spring 2027)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "js-yaml": "^5.5.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.10",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.11",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3"
+  }
+}

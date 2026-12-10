@@ -1,0 +1,34 @@
+textbooks:
+  - title: Dive Into Deep Learning
+    url: https://d2l.ai
+    image: dive.png
+    alt: Dive Into Deep Learning
+    authors: By Aston Zhang, Zachary C. Lipton, Mu Li, and Alexander J. Smola
+    edition: PDF, 2020
+  - title: Deep Learning
+    url: https://www.deeplearningbook.org/
+    image: Goodfellow.jpg
+    alt: Deep Learning by Goodfellow, Bengio, and Courville
+    authors: By Ian Goodfellow, Yoshua Bengio, Aaron Courville
+    edition: Online book, 2017
+  - title: Neural Networks and Deep Learning
+    url: http://neuralnetworksanddeeplearning.com/
+    image: Nielsen.jpg
+    alt: Neural Networks and Deep Learning
+    authors: By Michael Nielsen
+    edition: Online book, 2016
+  - title: "Deep Learning Step by Step with Python: A Very Gentle Introduction to Deep Neural Networks for Practical Data Science"
+    url: https://www.amazon.com/Deep-Learning-Step-Python-Introduction/dp/1535410264
+    image: Lewis.jpg
+    alt: Deep Learning Step by Step with Python
+    authors: By N. D. Lewis
+  - title: Parallel Distributed Processing, Volume 1
+    url: https://mitpress.mit.edu/books/parallel-distributed-processing-volume-1
+    image: Rumelhart1.jpg
+    alt: Parallel Distributed Processing, Volume 1
+    authors: By Rumelhart and McClelland
+  - title: Parallel Distributed Processing, Volume 2
+    url: https://mitpress.mit.edu/books/parallel-distributed-processing-volume-2
+    image: Rumelhart2.jpg
+    alt: Parallel Distributed Processing, Volume 2
+    authors: By Rumelhart and McClelland
