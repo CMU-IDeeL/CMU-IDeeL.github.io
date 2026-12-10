@@ -1,0 +1,50 @@
+---
+import { NAV_ITEMS, SEMESTER_LINKS } from "../lib/navigation";
+import { withBase } from "../lib/url";
+
+interface Props {
+  activeNav?: string;
+  isHome?: boolean;
+}
+
+const { activeNav = "#title", isHome = true } = Astro.props;
+const navPrefix = isHome ? "" : withBase("");
+---
+
+<header class="header" aria-label="Primary navigation">
+  <nav class="menu-wrapper" aria-label="Course sections">
+    {
+      NAV_ITEMS.map((item) =>
+        item.target ? (
+          <a
+            class={`header-item${activeNav === item.target ? " active" : ""}`}
+            href={`${navPrefix}${item.target}`}
+            data-nav-target={item.target}
+          >
+            {item.label}
+          </a>
+        ) : (
+          <a class="header-item" href={item.href}>
+            {item.label}
+          </a>
+        ),
+      )
+    }
+  </nav>
+
+  <div class="version-menu" aria-label="Semester archive">
+    {
+      SEMESTER_LINKS.map((sem) =>
+        sem.current ? (
+          <span class="current-icon" aria-current="page">
+            {sem.label}
+          </span>
+        ) : (
+          <a class="version-icon" href={sem.href}>
+            {sem.label}
+          </a>
+        ),
+      )
+    }
+  </div>
+</header>

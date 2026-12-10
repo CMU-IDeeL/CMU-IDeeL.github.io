@@ -1,0 +1,44 @@
+---
+import { getTextbooks } from "../lib/data";
+import { withBase } from "../lib/url";
+
+const textbooks = getTextbooks();
+---
+
+<section
+  id="docs-tools"
+  class="container"
+  aria-labelledby="docs-tools-heading"
+>
+  <h2 id="docs-tools-heading">Documentation and Tools</h2>
+  <h3>Textbooks</h3>
+  <p>This is a selection of optional textbooks you may find useful</p>
+
+  <div class="textbook-list">
+    {
+      textbooks.map((book) => (
+        <div class="textbook">
+          <div class="textbook-img-container">
+            <img
+              src={withBase(`images/books/${book.image}`)}
+              alt={book.alt}
+            />
+          </div>
+          <div class="textbook-info">
+            <span class="textbook-info-item">
+              <a href={book.url} target="_blank" rel="noopener noreferrer">
+                <b>{book.title}</b>
+              </a>
+            </span>
+            <span class="textbook-info-item">{book.authors}</span>
+            {book.edition && (
+              <span class="textbook-info-item">
+                <i>{book.edition}</i>
+              </span>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
