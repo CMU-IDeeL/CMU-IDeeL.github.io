@@ -1,3 +1,20 @@
+/* Regular-weight-only Open Sans (same files F26 loads), so the title block gets F26's synthesised bold. */
+@font-face {
+    font-family: 'Open Sans F26';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVI.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'Open Sans F26';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkWVAewA.woff2) format('woff2');
+}
+
 @layer layout {
     .container {
         max-width: var(--container-max);
@@ -113,29 +130,37 @@
         text-align: center;
     }
 
+    /* Title block matches the F26 site: same sizes, weights and line heights. F26 only loads the
+       400 weight of Open Sans, so its bold is browser-synthesised; "Open Sans F26" reproduces that. */
     .title-col {
         color: var(--color-brand);
-        font-weight: 600;
+        font-family: 'Open Sans F26', var(--font-sans);
+        font-weight: 700;
         text-align: center;
         width: 100%;
     }
 
     #title {
-        font-size: clamp(2rem, 4.5vw, 3rem);
-        line-height: 1.15;
-        margin-bottom: 0.35rem;
+        font-size: clamp(2rem, 5vw, 45px);
+        line-height: 1.4286;
+        margin: 0;
+    }
+
+    #title b {
+        font-weight: 400;
     }
 
     .subtitle {
-        font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-        font-weight: 400;
+        font-size: clamp(1.35rem, 3.4vw, 30px);
+        font-weight: 700;
+        line-height: 1.4286;
     }
 
     .subtitle-venue {
-        margin-top: 0.75rem;
-        margin-bottom: 0.35rem;
-        font-size: 1.125rem;
-        font-weight: 400;
+        margin: 0 0 10px;
+        font-size: clamp(1.1rem, 3.4vw, 30px);
+        font-weight: 700;
+        line-height: 1.4286;
     }
 
     .subtitle-note {

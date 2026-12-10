@@ -12,23 +12,6 @@
         font-weight: 600;
     }
 
-    .welcome-notice {
-        border-left: 5px solid var(--color-brand);
-        background: #fbf3f3;
-        border-radius: var(--radius-sm);
-        padding: 1rem 1.5rem;
-        margin-block: 0.75rem 1.5rem;
-    }
-
-    .welcome-notice h2 {
-        margin-top: 0;
-        color: var(--color-brand);
-    }
-
-    .welcome-notice p:last-child {
-        margin-bottom: 0;
-    }
-
     .calendar-block {
         margin-block: 1.5rem 2.25rem;
     }
@@ -105,12 +88,15 @@
         display: block;
     }
 
+    /* Class Streaming Link button: size and weight match the F26 site. */
     .zoom {
         color: var(--color-on-brand);
         background-color: #847777;
         border-radius: var(--radius-pill);
-        font-size: 0.75em;
-        padding: 2px 8px;
+        font-size: clamp(0.95rem, 2.4vw, 21px);
+        font-weight: 700;
+        line-height: 1.4286;
+        padding: 2px 7px;
         text-decoration: none;
     }
 
