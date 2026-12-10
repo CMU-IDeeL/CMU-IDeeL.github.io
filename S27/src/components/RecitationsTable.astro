@@ -1,0 +1,88 @@
+---
+import { getRecitations } from "../lib/data";
+
+const recitations = getRecitations();
+---
+
+<div class="table-responsive">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th class="cell-center">Recitation</th>
+        <th class="cell-center" style="width: 110px;">Date</th>
+        <th class="cell-center" style="width: 110px;">Group</th>
+        <th class="cell-center">Topics</th>
+        <th class="cell-center">Materials</th>
+        <th class="cell-center">YouTube Videos</th>
+        <th class="cell-center">Instructor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        recitations.map((rec) =>
+          rec.groups.map((group, groupIdx) =>
+            group.topics.map((topic, topicIdx) => (
+              <tr>
+                <td class="cell-middle">{topic.id}</td>
+                <td class="cell-middle">
+                  {groupIdx === 0 && topicIdx === 0 ? rec.date : ""}
+                </td>
+                {topicIdx === 0 && (
+                  <td rowspan={group.topics.length} class="cell-middle">
+                    {group.name}
+                  </td>
+                )}
+                <td class="cell-middle">{topic.title}</td>
+                <td class="cell-middle">
+                  {topic.materials.map((m, idx) => (
+                    <>
+                      {m.url ? (
+                        <a
+                          href={m.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {m.text}
+                        </a>
+                      ) : (
+                        m.text
+                      )}
+                      {idx < topic.materials.length - 1 && <br />}
+                    </>
+                  ))}
+                </td>
+                <td class="cell-middle">
+                  {topic.videos.length > 0 ? (
+                    topic.videos.map((v, idx) => (
+                      <>
+                        {v.url ? (
+                          <a
+                            href={v.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {v.text}
+                          </a>
+                        ) : (
+                          v.text
+                        )}
+                        {idx < topic.videos.length - 1 && (
+                          <>
+                            ,<br />
+                          </>
+                        )}
+                      </>
+                    ))
+                  ) : (
+                    <span class="coming-soon">Coming Soon</span>
+                  )}
+                </td>
+                <td class="cell-middle">{topic.authors}</td>
+              </tr>
+            )),
+          ),
+        )
+      }
+    </tbody>
+  </table>
+</div>
