@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
-    "build": "pnpm -r build && node -e \"import('node:fs').then(fs=>{fs.rmSync('_site',{recursive:true,force:true});fs.mkdirSync('_site/S27',{recursive:true});fs.mkdirSync('_site/shared',{recursive:true});fs.cpSync('S27/dist','_site/S27',{recursive:true});fs.cpSync('shared/dist','_site/shared',{recursive:true});for(const s of ['F20','F21','F22','F23','F24','F25','F26','S20','S21','S22','S23','S24','S25','S26'])if(fs.existsSync(s))fs.cpSync(s,'_site/'+s,{recursive:true});fs.copyFileSync('CNAME','_site/CNAME');fs.copyFileSync('index.html','_site/index.html');})\"",
+    "build": "pnpm -r build && node -e \"import('node:fs').then(fs=>{fs.rmSync('_site',{recursive:true,force:true});fs.mkdirSync('_site/S27',{recursive:true});fs.mkdirSync('_site/shared',{recursive:true});fs.cpSync('S27/dist','_site/S27',{recursive:true});for(const d of ['images','documents'])if(fs.existsSync('S27/'+d))fs.cpSync('S27/'+d,'_site/S27/'+d,{recursive:true});fs.cpSync('shared/dist','_site/shared',{recursive:true});for(const p of ['images','projects','readings','favicon.ico','main.3.css','project.css','TAs.css','tas-hall-of-fame.css','tas-hall-of-fame.js','load_squares.js','load_suggestions.js'])if(fs.existsSync('shared/'+p))fs.cpSync('shared/'+p,'_site/shared/'+p,{recursive:true});for(const s of ['F20','F21','F22','F23','F24','F25','F26','S20','S21','S22','S23','S24','S25','S26'])if(fs.existsSync(s))fs.cpSync(s,'_site/'+s,{recursive:true});fs.copyFileSync('CNAME','_site/CNAME');fs.copyFileSync('index.html','_site/index.html');})\"",
     "preview": "python -m http.server 4321 --directory _site"
   }
 }
