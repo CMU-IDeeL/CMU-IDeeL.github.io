@@ -133,9 +133,8 @@ const TextbookSchema = z.object({
   title: z.string(),
   url: z.string(),
   image: z.string(),
-  alt: z.string(),
-  authors: z.string(),
-  edition: z.string().optional(),
+  authors: z.array(z.string()).default([]),
+  edition: z.union([z.string(), z.number()]).transform(String).optional(),
 });
 
 const TextbooksFileSchema = z.object({
