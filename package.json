@@ -1,0 +1,11 @@
+{
+  "name": "cmu-idl-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build && node scripts/assemble-site.mjs",
+    "preview": "python -m http.server 4321 --directory _site"
+  }
+}
