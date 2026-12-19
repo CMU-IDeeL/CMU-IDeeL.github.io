@@ -1,0 +1,104 @@
+---
+import { getLectures } from "../lib/data";
+
+const lectures = getLectures();
+---
+
+<div class="table-responsive">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th>Lecture</th>
+        <th>Date</th>
+        <th>Topics</th>
+        <th>Slides, Videos</th>
+        <th>Additional Materials</th>
+        <th>Quiz</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        lectures.map((lec) => (
+          <tr>
+            <td>{lec.number}</td>
+            <td>{lec.date}</td>
+            <td>
+              {lec.topics.length > 0 && (
+                <ul>
+                  {lec.topics.map((topic) =>
+                    typeof topic === "string" ? (
+                      <li>{topic}</li>
+                    ) : (
+                      <li>
+                        {topic.main}
+                        {topic.sub_topics.length > 0 && (
+                          <ul>
+                            {topic.sub_topics.map((sub) => (
+                              <li>{sub}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    ),
+                  )}
+                </ul>
+              )}
+            </td>
+            <td>
+              {lec.slides_videos.map((item, idx) => (
+                <>
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.text}
+                    </a>
+                  ) : (
+                    item.text
+                  )}
+                  {idx < lec.slides_videos.length - 1 && <br />}
+                </>
+              ))}
+            </td>
+            <td>
+              {lec.slides_videos.length > 0 &&
+                lec.additional_materials.map((item, idx) => (
+                  <>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.text}
+                      </a>
+                    ) : (
+                      item.text
+                    )}
+                    {idx < lec.additional_materials.length - 1 && <br />}
+                  </>
+                ))}
+            </td>
+            {lec.quiz && (
+              <td rowspan={lec.quiz.rowspan} class="cell-center">
+                {lec.quiz.url ? (
+                  <a
+                    href={lec.quiz.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {lec.quiz.text}
+                  </a>
+                ) : (
+                  lec.quiz.text
+                )}
+              </td>
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

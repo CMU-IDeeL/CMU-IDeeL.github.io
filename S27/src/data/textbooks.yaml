@@ -1,0 +1,29 @@
+textbooks:
+  - title: Dive Into Deep Learning
+    url: https://d2l.ai
+    image: dive.png
+    authors:
+      - Aston Zhang
+      - Zachary C. Lipton
+      - Mu Li
+      - Alexander J. Smola
+    edition: "2020"
+  - title: Deep Learning
+    url: https://www.deeplearningbook.org/
+    image: Goodfellow.jpg
+    authors:
+      - Ian Goodfellow
+      - Yoshua Bengio
+      - Aaron Courville
+    edition: "2017"
+  - title: Neural Networks and Deep Learning
+    url: http://neuralnetworksanddeeplearning.com/
+    image: Nielsen.jpg
+    authors:
+      - Michael Nielsen
+    edition: "2016"
+  - title: "Deep Learning Step by Step with Python: A Very Gentle Introduction to Deep Neural Networks for Practical Data Science"
+    url: https://www.amazon.com/Deep-Learning-Step-Python-Introduction/dp/1535410264
+    image: Lewis.jpg
+    authors:
+      - N. D. Lewis

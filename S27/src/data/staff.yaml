@@ -1,0 +1,89 @@
+instructors:
+  - name: Bhiksha Raj
+    email: bhiksha@cs.cmu.edu
+  - name: Rita Singh
+    email: rsingh@cs.cmu.edu
+shadow_instructors:
+  - name: Massa Baali
+    email: mbaali@andrew.cmu.edu
+head_tas:
+  - name: Bradley Warren
+    email: bwarren2@andrew.cmu.edu
+core_tas:
+  - name: Abdulmajeed Almuarik
+    email: aalmuari@andrew.cmu.edu
+  - name: Aisha Alansari
+    email: aalansar@andrew.cmu.edu
+  - name: Alia Teto
+    email: ateto@andrew.cmu.edu
+  - name: Bhuvana Kanakam
+    email: bkanakam@andrew.cmu.edu
+  - name: Boniface Godwin
+    email: bgodwin@andrew.cmu.edu
+  - name: Bruno Payang
+    email: bpayang@andrew.cmu.edu
+  - name: Deep Mangrulkar
+    email: dmangrul@andrew.cmu.edu
+  - name: Devansh Jonnalagadda
+    email: djonnala@andrew.cmu.edu
+  - name: Dinesh Varun Shankar Kandiyappan
+    email: dkandiya@andrew.cmu.edu
+  - name: Felix Hirwa Nshuti
+    email: fhirwans@andrew.cmu.edu
+  - name: George Lundgren
+    email: glundgre@andrew.cmu.edu
+  - name: Harry Chen
+    email: harryche@andrew.cmu.edu
+  - name: Hrishikesh Bhagwat
+    email: hbhagwat@andrew.cmu.edu
+  - name: Jean Gabriel Mpuhwezimana
+    email: jmpuhwez@andrew.cmu.edu
+  - name: John Uzodinma
+    email: juzodinm@andrew.cmu.edu
+  - name: Mihir Sawai
+    email: mssawai@andrew.cmu.edu
+  - name: Mohd Danish Multani
+    email: mmultani@andrew.cmu.edu
+  - name: Priyanshi Pandey
+    email: priyansp@andrew.cmu.edu
+  - name: Rohith Arumugam Suresh
+    email: rohithas@andrew.cmu.edu
+  - name: Samuel Adeniji
+    email: sadeniji@andrew.cmu.edu
+  - name: Seetharam Killivalavan
+    email: skilliva@andrew.cmu.edu
+  - name: Tracey Li
+    email: traceyl2@andrew.cmu.edu
+  - name: Uwimana Lowami
+    email: ulowami@andrew.cmu.edu
+  - name: Yitong Wu
+    email: yitongwu@andrew.cmu.edu
+  - name: Ahmed Safwat Abouhashem
+    email: A.S.A@pitt.edu
+  - name: Ahmed Tahiru Issah
+    email: aissah@andrew.cmu.edu
+  - name: Aryan Chandel
+    email: achandel@andrew.cmu.edu
+  - name: Ayush Morbar
+    email: amorbar@andrew.cmu.edu
+  - name: Garima Tomar
+    email: garimat@andrew.cmu.edu
+  - name: Kangping Liu
+    email: kangpinl@andrew.cmu.edu
+  - name: Kohav Dey
+    email: kdey@andrew.cmu.edu
+  - name: Lucky Gurjar
+    email: lgurjar@andrew.cmu.edu
+  - name: Manigandan Ramadasan
+    email: mramadas@andrew.cmu.edu
+  - name: Mengchun Zhang
+    email: mengchuz@andrew.cmu.edu
+  - name: Ron Sarma
+    email: rsarma@andrew.cmu.edu
+  - name: Yvette Tuyambaze
+    email: ytuyamba@andrew.cmu.edu
+  - name: Suchitha Malisetty
+    email: smaliset@andrew.cmu.edu
+  - name: Abdul Waheed
+  - name: Hind Jendara
+  - name: Miya
