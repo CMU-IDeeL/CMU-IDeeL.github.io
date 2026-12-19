@@ -19,6 +19,5 @@ S27/.astro/
 S27/dist/
 shared/.astro/
 shared/dist/
-.env
-.env.*
+.env*
 !.env.example
