@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>11-785 Deep Learning</title>
+    <link rel="shortcut icon" href="./favicon.ico" type="image/vnd.microsoft.icon">
+
+    <!-- display nicely on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- bootstrap 3 -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha256-MfvZlkHCEqatNoGiOXveE8FIwMzZg4W85qfrfIFBfYc= sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ=="
+        crossorigin="anonymous">
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <!-- font awesome icons (for project cards & nav) -->
+    <script src="https://kit.fontawesome.com/fc8bcf2df2.js" crossorigin="anonymous"></script>
+    <!-- vue 2 (drives the interactive project-topics grid below) -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.11"></script>
+
+    <!-- bust caches by incrementing version of main -->
+    <link href="main.3.css" rel="stylesheet" type="text/css">
+    <link href="project.css" rel="stylesheet" type="text/css">
+</head>
+
+<body class="project-page">
+    <nav class="project-nav" aria-label="Project page navigation">
+        <div class="container">
+            <div class="project-nav-inner">
+                <a class="project-nav-back" href="../S27/index.html"
+                    onclick="if (document.referrer && new URL(document.referrer).origin === window.location.origin) { window.history.back(); return false; }"><i
+                        class="fas fa-arrow-left"></i> Back to Course Page</a>
+                <div class="project-nav-links">
+                    <a href="#topics">Projects</a>
+                    <a href="#apply">Application</a>
+                    <a href="#legacy">Legacy Projects</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container titlebar">
+        <div class="row">
+            <div class="title-col vcenter" style="color:#A80000;font-weight:bold;text-align:center;width:100%">
+                <div id="title" style="font-size:2em">
+                    <b>11-785</b> Introduction to Deep Learning
+                </div>
+                <h2>Projects Page</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ENHANCED SECTION (merged in from the standalone gallery.html
+         page, which has been retired — everything below now lives
+         on this page so no separate gallery page is needed)
+         ========================================================= -->
+    <div id="app" class="container">
+
+        <!-- Project Types & Guidelines -->
+        <div class="row">
+            <div class="col-xs-12">
+                <h2 class="section-header-red"><i class="fas fa-info-circle"></i>Course Project Guidelines</h2>
+                <p style="margin-bottom: 25px; line-height: 1.6;">
+                    Graduate versions of IDL include a significant weightage on a course project.
+                    In 11-785, you are expected to come up with your own project, or use some of the suggested topics
+                    below as a starting point.
+                    In 11-685, you are expected to work on a guided project, which is a pre-configured project with a
+                    set of organized milestones. TAs will help you with both projects:
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- 11-785 Column -->
+            <div class="col-md-6">
+                <div class="desc-card">
+                    <h4>11-785: Open Course Project</h4>
+                    <p style="font-size: 0.95em; line-height: 1.5; color: #555;">
+                        A primarily student-driven open research project. You may choose your own topic and work in
+                        teams of up to 4.
+                    </p>
+                    <ul>
+                        <li><b>Core Deliverables:</b> Midterm Report (20%), Piazza Discussion & Q&A Response (5%), Video
+                            Presentation (35%), and Final Report (40%).</li>
+                        <li><b>Structure:</b> Aligned with industry research. Requires periodic self-guided planning,
+                            experimentation, writing, and finally peer reviews.</li>
+                        <li><b>Theme:</b> Open-ended topics covering (but not limited to): Vision, NLP, RL, Generative
+                            AI, or Computational Biology.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 11-685 Column -->
+            <div class="col-md-6">
+                <div class="desc-card">
+                    <h4>11-685: Guided Course Project</h4>
+                    <p style="font-size: 0.95em; line-height: 1.5; color: #555;">
+                        A mentored and structured project pathway. Ideal for students seeking a more hands-on guidance
+                        on executing an end-to-end deep learning project.
+                    </p>
+                    <ul>
+                        <li><b>Core Deliverables:</b> Midterm Report (20%), Piazza Discussion & Q&A Response (5%), Video
+                            Presentation (35%), and Final Report (40%).</li>
+                        <li><b>Structure:</b> TAs release pre-configured guided projects with milestone benchmarks and
+                            technical constraints.</li>
+                        <li><b>Mentorship:</b> Includes closer, dedicated review sessions and tailored support with
+                            starter notebooks, datasets and other resources.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="alert alert-info"
+                    style="border-left: 5px solid #b05145; background-color: #fff9f9; color: #333; font-size: 0.95em;">
+                    <strong>IMPORTANT NOTE ON COMPUTE RESOURCES:</strong> All project related computations MUST be
+                    performed on dedicated resources (AWS/GCP/PSC/personal)
+                    for model training, testing and inference. You MUST NOT use any resources from the IDL homework
+                    allocation on PSC. Guidelines for requesting compute
+                    resources for your project can be found in <a
+                        href="https://www.youtube.com/watch?v=J4H4bvCLiPw">Recitation 0.13</a> or Piazza.
+                </div>
+            </div>
+        </div>
+
+        <!-- Potential Project Initiatives -->
+        <div class="row" id="topics">
+            <div class="col-xs-12">
+                <h2 class="section-header-red"><i class="fas fa-cubes"></i> Potential Project Ideas</h2>
+                <p style="margin-bottom: 25px; line-height: 1.6;">
+                    We encourage you to propose a project of your own. But if you need assistance, the project ideas
+                    below are intended to provide a starting point.
+                    Select the project topic(s) that interests you and your team, and let us know by filling out the
+                    form with your preferred project(s).
+                </p>
+
+                <!-- TOPICS GRID -->
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 col-sm-6" v-for="project in projects" :key="project.id">
+                        <div class="topic-card">
+                            <div class="topic-image"
+                                :style="{ background: 'linear-gradient(135deg, ' + project.color + '0f, ' + project.color + '22)' }">
+                                <i :class="project.icon + ' topic-icon'" :style="{ color: project.color }"></i>
+                            </div>
+                            <div class="topic-body">
+                                <div>
+                                    <span class="topic-cat-badge" :style="{ color: project.color }">{{ project.category
+                                        }}</span>
+                                </div>
+                                <h3 class="topic-title" :title="project.title">{{ project.title }}</h3>
+
+                                <p class="topic-mentors" v-if="project.mentors" :title="'Mentors: ' + project.mentors">
+                                    <span class="topic-mentors-label">Mentor(s):</span> {{ project.mentors }}
+                                </p>
+
+                                <p class="topic-desc" :title="project.description">{{ project.description }}</p>
+
+                                <div class="topic-tags">
+                                    <span class="topic-tag" v-for="tag in project.tags" :key="tag">{{ tag }}</span>
+                                </div>
+
+                                <div class="topic-links">
+                                    <a v-if="isLink(project.paper)" :href="project.paper" target="_blank"
+                                        class="topic-link-item">
+                                        <i class="fas fa-file-alt"></i> Paper
+                                    </a>
+                                    <span v-else-if="project.paper" class="topic-link-item"
+                                        style="color: #aaa; cursor: default;">
+                                        <i class="fas fa-file-alt"></i> {{ project.paper }}
+                                    </span>
+                                    <span v-else class="topic-link-item" style="color: #aaa; cursor: not-allowed;"><i
+                                            class="fas fa-file-alt"></i> Paper</span>
+
+                                    <a v-if="isLink(project.dataset)" :href="project.dataset" target="_blank"
+                                        class="topic-link-item">
+                                        <i class="fas fa-database"></i> Dataset
+                                    </a>
+                                    <span v-else-if="project.dataset" class="topic-link-item"
+                                        style="color: #aaa; cursor: default;">
+                                        <i class="fas fa-database"></i> {{ project.dataset }}
+                                    </span>
+                                    <span v-else class="topic-link-item" style="color: #aaa; cursor: not-allowed;"><i
+                                            class="fas fa-database"></i> Dataset</span>
+
+                                    <a v-if="isLink(project.code)" :href="project.code" target="_blank"
+                                        class="topic-link-item">
+                                        <i class="fab fa-github"></i> Starter Code
+                                    </a>
+                                    <span v-else-if="project.code" class="topic-link-item"
+                                        style="color: #aaa; cursor: default;">
+                                        <i class="fab fa-github"></i> {{ project.code }}
+                                    </span>
+                                    <span v-else class="topic-link-item" style="color: #aaa; cursor: not-allowed;"><i
+                                            class="fab fa-github"></i> Code</span>
+                                </div>
+
+                                <div class="topic-actions" style="justify-content: center; margin-top: 15px;">
+                                    <button class="btn btn-topic-select" :class="{ selected: isSelected(project) }"
+                                        @click="toggleSelect(project)"
+                                        style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                        <i class="fas fa-star"
+                                            :style="{ color: isSelected(project) ? '#F57F17' : '#888' }"></i>
+                                        {{ isSelected(project) ? 'Selected' : 'Select Project' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast notification container -->
+        <div class="toast-container">
+            <div id="cmuToast" class="cmu-toast">
+                <i class="fas fa-check-circle" style="color: #4CAF50; font-size: 1.2em;"></i>
+                <span id="toastMessage">Opening Google Form...</span>
+            </div>
+        </div>
+
+        <!-- Project Applications -->
+        <div class="row" id="apply">
+            <div class="col-xs-12">
+                <h2 class="section-header-red"><i class="fas fa-paper-plane"></i> Project Interest Form</h2>
+
+                <div class="project-card"
+                    style="border-left: 4px solid #A80000; padding: 30px; background-color: #fff;">
+                    <h3 style="color: #A80000; margin-top: 0; margin-bottom: 15px; font-weight: bold;">
+                        <i class="fab fa-google"></i> Submit Project Interest Form
+                    </h3>
+                    <p style="font-size: 1.05em; line-height: 1.6; color: #333; margin-bottom: 20px;">
+                        Use this form to show interest in any project(s) for
+                        <strong>11-785</strong> or <strong>11-685</strong>. This is just for book-keeping, and not a
+                        formal selection process
+                    </p>
+
+                    <div class="text-center" style="margin: 35px 0;">
+                        <button @click="applyAllSelected" class="btn btn-cmu btn-lg"
+                            style="padding: 15px 45px; font-size: 1.2em; border-radius: 4px; box-shadow: 0 4px 15px rgba(168,0,0,0.2); transition: all 0.2s ease; border: none; font-weight: bold; background-color: #A80000; color: white;">
+                            <i class="fab fa-google" style="margin-right: 8px;"></i> {{ selectedProjects.length > 0 ?
+                            'Apply with Selected Projects (' + selectedProjects.length + ')' : 'Go to Application Form'
+                            }} <i class="fas fa-external-link-alt" style="font-size: 0.8em; margin-left: 5px;"></i>
+                        </button>
+                    </div>
+
+                    <div
+                        style="background-color: #fcfcfc; border: 1px solid #eee; padding: 20px; border-radius: 6px; margin-top: 25px;">
+                        <h4 style="color: #b05145; font-weight: bold; margin-top: 0; margin-bottom: 15px;"><i
+                                class="fas fa-clipboard-list"></i> What You Will Need:</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul style="padding-left: 20px; margin-bottom: 0; line-height: 1.7;">
+                                    <li><b>Student Details:</b> Full names and Andrew IDs of all team members (up to 4
+                                        per team).</li>
+                                    <li><b>Registered Section:</b> Specify the section that you are registered for,
+                                        11-785 (Open)
+                                        or 11-685 (Guided).</li>
+                                    <li><b>Project Interest Statement:</b> A brief paragraph expresing why you are
+                                        interested in the project, and what you plan to achieve.
+                                    </li>
+
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul style="padding-left: 20px; margin-bottom: 0; line-height: 1.7;">
+
+                                    <li><b>Core Technical Area:</b> Select your project's theme (e.g.
+                                        Vision, NLP, Generative AI, RL, or something else).</li>
+                                    <li><b>Any Additional Links/Documents (optional):</b> Relevant GitHub repositories,
+                                        pre-existing research
+                                        references, or personal portfolios.</li>
+                                    <li><b>Compute Requests (optional):</b> Details if you are requesting additional
+                                        AWS, GCP, or PSC resources.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legacy Projects showcase -->
+        <div class="row" id="legacy">
+            <div class="col-xs-12">
+                <h2 class="section-header-red"><i class="fas fa-history"></i> Legacy Projects</h2>
+                <p style="margin-bottom: 25px; line-height: 1.6;">
+                    Explore a curated list of student projects from previous semesters of IDL.
+                    They serve as a benchmark of the expected scope, quality, and scientific rigor.
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Spring 2020</span>
+                    <h4>Spring 2020 Project Archive</h4>
+                    <p>Browse the archived top 25 projects and their submitted reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/S20/gallery.html" target="_blank"><i class="fas fa-file-pdf"></i> Project
+                            Reports</a>
+                        <a href="https://www.youtube.com/playlist?list=PLp-0K3kfddPyyQzmID534-R1CnGJs0Ls-"
+                            target="_blank"><i class="fab fa-youtube"></i> Project Videos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Fall 2020</span>
+                    <h4>Fall 2020 Project Archive</h4>
+                    <p>Browse the complete Fall 2020 collection of projects and reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/F20/gallery.html" target="_blank"><i class="fas fa-file-pdf"></i> Project
+                            Reports</a>
+                        <a href="https://www.youtube.com/playlist?list=PLp-0K3kfddPzcVQIc7eh0kOaOLhtWksJo"
+                            target="_blank"><i class="fab fa-youtube"></i> Project Videos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Spring 2024</span>
+                    <h4>Spring 2024 Project Archive</h4>
+                    <p>Browse all Spring 2024 project submissions and reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/S24/gallery.html" target="_blank"><i class="fas fa-file-pdf"></i> Project
+                            Reports</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Fall 2024</span>
+                    <h4>Fall 2024 Project Archive</h4>
+                    <p>Browse all Fall 2024 project submissions and reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/F24/gallery.html" target="_blank"><i class="fas fa-file-pdf"></i> Project
+                            Reports</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Spring 2025</span>
+                    <h4>Spring 2025 Project Archive</h4>
+                    <p>Browse all Spring 2025 project submissions and reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/S25/gallery.html" target="_blank"><i class="fas fa-file-pdf"></i> Project
+                            Reports</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Fall 2025</span>
+                    <h4>Fall 2025 Project Archive</h4>
+                    <p>Browse all Fall 2025 project submissions and reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/F25/gallery.html" target="_blank" rel="noopener noreferrer"><i
+                                class="fas fa-file-pdf"></i> Project Reports</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="legacy-grid-card">
+                    <span class="pull-right badge-cmu" style="background-color: #888;">Spring 2026</span>
+                    <h4>Spring 2026 Project Archive</h4>
+                    <p>Browse all Spring 2026 project submissions and reports.</p>
+                    <div class="legacy-links">
+                        <a href="./projects/S26/gallery.html" target="_blank" rel="noopener noreferrer"><i
+                                class="fas fa-file-pdf"></i> Project Reports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- ============== END ENHANCED SECTION ============== -->
+
+    <!-- Vue Application Initialization Script (drives the #app section above) -->
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                selectedProjectIds: [],
+                projects: [
+                    {
+                        id: 1,
+                        title: 'Reinforcement Learning from Pixels',
+                        category: 'Reinforcement Learning (11-785)',
+                        mentors: 'Kangping Liu',
+                        description: 'This project is on model-based reinforcement learning from the pixel space. It focuses on PlaNet and DreamerV1 on DeepMind Control Suite tasks, including latent dynamics models, replay buffers, planning or actor-critic control.',
+                        paper: 'Coming Soon',
+                        dataset: 'Coming Soon',
+                        code: 'Coming Soon',
+                        tags: ['RL', 'World Models', 'Robotics'],
+                        icon: 'fas fa-robot',
+                        color: '#E05A47'
+                    },
+                    // {
+                    //     id: 2,
+                    //     title: 'Electoencephalography (EEG) signal processing',
+                    //     category: 'Healthcare (11-685)',
+                    //     mentors: 'Ahmed Safwat',
+                    //     description: 'In this project, you will create 2 distinct deep learning models for EEG - image classification, and work with CLIP to attempt EEG-Caption retrieval. Additionally, you will explore techniques for data augmentation and report the quality and success of these methods.',
+                    //     paper: 'Coming Soon',
+                    //     dataset: 'Coming Soon',
+                    //     code: 'Coming Soon',
+                    //     tags: ['Diffusion Models', 'EEG', 'Classification'],
+                    //     icon: 'fas fa-brain',
+                    //     color: '#2E7D32'
+                    // },
+                    {
+                        id: 3,
+                        title: 'Machine Learned Interatomic Potentials',
+                        category: 'AI4Science (11-785)',
+                        mentors: 'Ron Sarma',
+                        description: 'Build an efficient, accurate and competitive machine learned interatomic potential for molecular systems. There is a significant shift of momemntum in AI4Science, and this project is intended to a step in that direction.',
+                        paper: 'https://arxiv.org/abs/2506.23971',
+                        dataset: 'https://huggingface.co/facebook/OMol25',
+                        code: 'https://github.com/facebookresearch/fairchem',
+                        tags: ['MLIP', 'GNN', 'Physics-informed'],
+                        icon: 'fas fa-atom',
+                        color: '#1565C0'
+                    },
+                    {
+                        id: 4,
+                        title: 'Atomic skill library for robotic manipulation ',
+                        category: 'Robotics (11-785)',
+                        mentors: 'Nayesha Gandotra',
+                        description: 'You will pick a robotic manipulation domain/task of choice and set it up in Maniskill. Then, using at least 2 distinct deep learning techniques train a set of skills pertinent to the domain. Performance will be compared across chosen techniques.',
+                        paper: 'Coming Soon',
+                        dataset: 'Coming Soon',
+                        code: 'Coming Soon',
+                        tags: ['LLMs'],
+                        icon: 'fas fa-robot',
+                        color: '#6A1B9A'
+                    },
+                    {
+                        id: 5,
+                        title: 'Hand and Finger Control from Forearm sEMG',
+                        category: 'Signal Processing (11-785)',
+                        mentors: 'Nayesha Gandotra and Max Murphy',
+                        description: 'This project asks: can deep learning tell which attempted hand and finger movements are distinguishable from surface EMG signals recorded at the forearm? And, is it controllable in a graded, proportional way? Perhaps in real time? ',
+                        paper: 'Coming Soon',
+                        dataset: 'Private dataset',
+                        code: 'Coming Soon',
+                        tags: ['EMG', 'Signal Processing'],
+                        icon: 'fas fa-brain',
+                        color: '#EF6C00'
+                    },
+                    {
+                        id: 6,
+                        title: 'Perforated Learning for Language Modeling',
+                        category: 'Perforation and NLP (11-785)',
+                        mentors: 'Rorry Brenner and the Perforated AI Team',
+                        description: 'Perforated Backpropagation is a new deep learning paradigm enabling ML models to be built with more parameter efficiency and data efficiency. This project focuses on perforating various ML models in NLP.',
+                        paper: 'https://arxiv.org/abs/2501.18018',
+                        dataset: 'N/A',
+                        code: 'https://github.com/PerforatedAI/PerforatedAI',
+                        tags: ['Neuroscience', 'Dendritic Optimization'],
+                        icon: 'fas fa-brain',
+                        color: '#156239'
+                    }
+                ]
+            },
+            computed: {
+                selectedProjects: function () {
+                    var self = this;
+                    return this.projects.filter(function (p) {
+                        return self.selectedProjectIds.indexOf(p.id) !== -1;
+                    });
+                }
+            },
+            methods: {
+                isLink: function (value) {
+                    if (typeof value !== 'string') {
+                        return false;
+                    }
+                    var trimmed = value.trim().toLowerCase();
+                    return trimmed.indexOf('http://') === 0 || trimmed.indexOf('https://') === 0;
+                },
+                isSelected: function (proj) {
+                    return this.selectedProjectIds.indexOf(proj.id) !== -1;
+                },
+                toggleSelect: function (proj) {
+                    var idx = this.selectedProjectIds.indexOf(proj.id);
+                    if (idx === -1) {
+                        this.selectedProjectIds.push(proj.id);
+                        this.showToast("Added '" + proj.title + "' to your selection drafts!");
+                    } else {
+                        this.selectedProjectIds.splice(idx, 1);
+                        this.showToast("Removed '" + proj.title + "' from selection drafts.");
+                    }
+                },
+                applyAllSelected: function () {
+                    var self = this;
+                    if (this.selectedProjects.length === 0) {
+                        this.showToast("Opening application form...", true);
+                        setTimeout(function () {
+                            window.open("https://forms.gle/dcMheTGXz4zF6Hem6", "_blank");
+                        }, 500);
+                        return;
+                    }
+
+                    // Join selected project titles with semicolon
+                    var titles = this.selectedProjects.map(function (p) { return p.title; }).join("; ");
+
+                    try {
+                        var dummy = document.createElement("textarea");
+                        dummy.style.position = 'fixed';
+                        dummy.style.opacity = '0';
+                        document.body.appendChild(dummy);
+                        dummy.value = titles;
+                        dummy.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(dummy);
+
+                        this.showToast("Copied drafted projects to clipboard! Opening Google Form...", true);
+                    } catch (err) {
+                        console.error("Could not copy text: ", err);
+                        this.showToast("Opening application form...", true);
+                    }
+
+                    setTimeout(function () {
+                        window.open("https://forms.gle/dcMheTGXz4zF6Hem6", "_blank");
+                    }, 1200);
+                },
+                showToast: function (message, isGreen) {
+                    var toast = document.getElementById("cmuToast");
+                    var textSpan = document.getElementById("toastMessage");
+                    if (toast && textSpan) {
+                        textSpan.innerText = message;
+                        if (isGreen) {
+                            toast.style.borderLeft = "4px solid #4CAF50";
+                        } else {
+                            toast.style.borderLeft = "4px solid #A80000";
+                        }
+                        toast.classList.add("show");
+                        setTimeout(function () {
+                            toast.classList.remove("show");
+                        }, 3000);
+                    }
+                }
+            }
+        });
+    </script>
+
+    <div class="supported-by">
+        <b>Supported by</b>
+        <img src="../S27/images/google-logo-transparent.png" alt="Google" class="supported-by-logo">
+    </div>
+    <footer>
+        <p>11-785 Introduction to Deep Learning | <span style="white-space: nowrap;">Carnegie Mellon University</span>
+        </p>
+    </footer>
+    <script type="module">
+        const badge = document.querySelector('.supported-by');
+        const footer = document.querySelector('footer');
+        if (badge && footer) {
+            let rafId = null;
+            const update = () => {
+                rafId = null;
+                const overlap = window.innerHeight - footer.getBoundingClientRect().top;
+                badge.style.bottom = `${overlap > 0 ? overlap + 20 : 20}px`;
+            };
+            const schedule = () => {
+                if (rafId === null) {
+                    rafId = window.requestAnimationFrame(update);
+                }
+            };
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule, { passive: true });
+            update();
+        }
+    </script>
+</body>
+
+</html>
